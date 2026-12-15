@@ -514,6 +514,40 @@
         "Follow ACCESS-RESEARCH.md#discover-native-home-when-appinfojson-is-missing and accessResearch.nativeHomeDiscovery. Resolve operationui independently of the basic service channel; all suggested module paths remain untested on D.Q0516.",
         "Retain complete original content privately and establish active package wiring, file metadata, SDK contracts and independent recovery before preparing a native trial. Do not copy reference paths or hashes into device evidence."
       ]
+    },
+    {
+      "id": "noblex-55a66fsvi-t-p1107-community",
+      "models": [
+        "55A6FS",
+        "55A66FSVI"
+      ],
+      "firmwares": [
+        "V0000.09.09T.P1107"
+      ],
+      "extendedVersion": "T.P1107.X0005W.W01.Y01.J01",
+      "soc": "MTK9602",
+      "region": "SA/ARG",
+      "evidenceLevel": "owner_reported_native_port_setup",
+      "access": "hiutils_file_bridge_traversal_plus_otatest_boot_hook_key_only_ssh",
+      "nativeHome": "ported_static_dock_rendered",
+      "source": "COMPATIBILITY.md#community-case-noblex-55a66fsvi-55a6fs",
+      "testedProjectRevision": "572e5d5058fa1623c4e80597c6877ed42990d3a3",
+      "finding": "Owner reports a working static native-Home port via the PORTING.md workflow on this Noblex/Market SA unit: HiUtils fileRead/fileWrite traversal from the TV browser, permissive SELinux, /var/local/otaTest.sh root boot hook and key-only root SSH were verified; static dock rendered, engine restart and rollback were observed. App-to-Home, inputs, favorite editing, video, standby and cold-boot persistence were not tested. The owner's build includes local Spanish UI translation and a Jellyfin web-app preference beyond base revision 572e5d5058fa1623c4e80597c6877ed42990d3a3. No private keys, addresses, serials or OEM bundles are included.",
+      "setupReport": {
+        "receivedAt": "2026-12-15",
+        "evidenceKind": "owner_session_and_local_verification",
+        "setupOutcome": "success_reported",
+        "dockAppearance": "owner_observed_visible_dock",
+        "testedProjectRevision": "572e5d5058fa1623c4e80597c6877ed42990d3a3",
+        "independentlyReproducedByThisProject": false
+      },
+      "notEstablished": [
+        "app_to_physical_home_return",
+        "inputs_and_settings",
+        "favorite_editing",
+        "local_video_and_saver",
+        "standby_and_cold_boot_persistence"
+      ]
     }
   ]
 }

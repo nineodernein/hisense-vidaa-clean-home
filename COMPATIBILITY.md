@@ -206,3 +206,39 @@ permissions or an identical build.
 
 The separate V01.09.60G.Q0612 enquiry was identified by its owner as a 32-inch
 E5ST and still has no reported setup result.
+
+## Community case: Noblex 55A66FSVI (55A6FS)
+
+An owner report from 2026-12-15 documents a working static native-Home port on a
+Noblex-branded VIDAA TV, built through the `PORTING.md` workflow on base revision
+`572e5d5058fa1623c4e80597c6877ed42990d3a3`. The owner's build also applies local
+Spanish UI strings and a Jellyfin web-app tile preference; those local changes
+are not part of that base revision. No firmware partition was flashed and the
+OEM screensaver was left unchanged.
+
+| Item | Observed evidence |
+| --- | --- |
+| Retail / serial type | `55A6FS` (brand `noblex`, region `SA`, country `ARG`) |
+| Internal model | `55A66FSVI` |
+| SoC / OS | `MTK9602` via `Hisense_GetChipSetName()` (board config `mt5870p`), VIDAA `U09.09`, kernel `4.19.79+` `armv7l`, Chromium 111 |
+| Firmware | `V0000.09.09T.P1107` (extended `T.P1107.X0005W.W01.Y01.J01`) |
+| Original Home | `/APPS/channelA/operation-ui/apps/launcher/js/app.js`, SHA-256 `046b41aee0242ced3d3fcd9d5e0c0adb68e17ea3bfe14efa13d6225b6050bfad`, 293330 bytes, owner `305:305`, mode `0664` |
+| Original saver | `/APPS/channelA/operation-ui/apps/screen-saver/js/app.js`, SHA-256 `88e131af5e279e89fb48b9d392cad7b59eb765c8fb9c47577606d7e99e97c470` (matches the reference saver), owner `305:305`, mode `0664` |
+| Browser/access | `HiUtils_createRequest` `fileRead`/`fileWrite` mode 6 accepts `../` traversal from an ordinary TV-browser page; `selinux` `enforce=0`; `/var/local` is mounted `rw` |
+| Root route | `/etc/rc.d/rc.local` executes `/var/local/otaTest.sh` as UID 0 at boot; temporary key-only Dropbear root SSH on LAN port 2222, independent of the Home UI |
+| Port settings | Adapter `current-show-apps-v1`; `assetBase` `file:///hisenseUI/static/vidaa-clean-home/`; destination `/APPS/channelA/hisenseUI/static/vidaa-clean-home`; static Home only |
+| Native dock renders | **Passed on device** — owner observed the custom native dock after install |
+| Engine restart | **Passed on device** — dry stock restart and install restart through captured `/proc` environment and `secure_exec` (`hisenseUI`, uid 311); unchanged credentials verified |
+| Rollback / recovery | **Passed on device** — `switch-home.sh rollback` restored stock `app.js` (`md5 04cf58d0da939a8dd2757c7878e7cd12`) and JS caches and restarted the engine, twice, over root SSH; recovery channel does not depend on Home |
+| App -> physical Home | **Not tested** |
+| Inputs / Settings | **Not tested** |
+| Favorite editing (long-OK) | **Not tested** |
+| Local video / custom saver | **Not tested** (first static port; OEM saver preserved) |
+| Standby / cold-boot persistence | **Not tested** |
+
+This is a single-unit community port report, not a new reference profile and not
+an independently reproduced test by the maintainer. Keep the reference hashes and
+profile unchanged. For another 55A6FS/55A66FSVI unit, verify its own original
+hashes, SDK contracts, recovery path and firmware before attempting the port.
+No private keys, IP/MAC addresses, serials or OEM bundles are included in this
+report.
