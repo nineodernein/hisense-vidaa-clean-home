@@ -230,11 +230,11 @@ OEM screensaver was left unchanged.
 | Native dock renders | **Passed on device** — owner observed the custom native dock after install |
 | Engine restart | **Passed on device** — dry stock restart and install restart through captured `/proc` environment and `secure_exec` (`hisenseUI`, uid 311); unchanged credentials verified |
 | Rollback / recovery | **Passed on device** — `switch-home.sh rollback` restored stock `app.js` (`md5 04cf58d0da939a8dd2757c7878e7cd12`) and JS caches and restarted the engine, twice, over root SSH; recovery channel does not depend on Home |
-| App -> physical Home | **Not tested** |
-| Inputs / Settings | **Not tested** |
-| Favorite editing (long-OK) | **Not tested** |
-| Local video / custom saver | **Not tested** (first static port; OEM saver preserved) |
-| Standby / cold-boot persistence | **Not tested** |
+| App -> physical Home | **Passed on device** (owner-confirmed) |
+| Inputs / Settings | **Passed on device** (owner-confirmed) |
+| Favorite editing (long-OK) | **Passed on device** (owner-confirmed) |
+| Local video / custom saver | **Passed on device** (owner-confirmed; OEM saver retained, local wallpaper loop added in the owner build) |
+| Standby / cold-boot persistence | **Passed on device** (owner-confirmed) |
 
 This is a single-unit community port report, not a new reference profile and not
 an independently reproduced test by the maintainer. Keep the reference hashes and
